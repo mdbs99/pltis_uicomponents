@@ -343,7 +343,7 @@ begin
   FillCol := FNormalColor;
   BorderCol := FillCol;
   if FHover then
-    FillCol := BlendColor(FillCol, clWhite, 10);
+    FillCol := BlendColor(FillCol, Font.Color, 10);
   if FPressed then
     FillCol := BlendColor(FillCol, clBlack, 12);
   BorderCol := FillCol;
