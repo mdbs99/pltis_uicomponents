@@ -74,6 +74,9 @@ type
     const DefaultRadius = 6;
     const DefaultNormalColor = $00BD9E00;
     const DefaultTextColor = clWhite;
+    procedure CalculatePreferredSize(var PreferredWidth,
+                                     PreferredHeight: Integer;
+                                     WithThemeSpace: Boolean); override;
     procedure Paint; override;
     procedure MouseEnter; override;
     procedure MouseLeave; override;
@@ -243,7 +246,10 @@ begin
   FRadius := DefaultRadius;
   Color := clNone;
   FNormalColor := DefaultNormalColor;
+  //ParentFont := False;
   Font.Color := DefaultTextColor;
+
+  //Font.Height := -9;
   TabStop := True;
 end;
 
@@ -274,6 +280,20 @@ begin
     Exit;
   Font.Color := AValue;
   Invalidate;
+end;
+
+procedure TTisModernButton.CalculatePreferredSize(var PreferredWidth,
+  PreferredHeight: Integer; WithThemeSpace: Boolean);
+var
+  TextSize: TSize;
+begin
+  inherited CalculatePreferredSize(PreferredWidth, PreferredHeight,
+    WithThemeSpace);
+
+  Canvas.Font.Assign(Self.Font);
+  TextSize := Canvas.TextExtent(Caption);
+  PreferredWidth := TextSize.cx + Scale96ToScreen(12);
+  PreferredHeight := TextSize.cy + Scale96ToScreen(8);
 end;
 
 procedure TTisModernButton.MouseEnter;
@@ -326,7 +346,12 @@ procedure TTisModernButton.Paint;
 var
   R: TRect;
   FillCol, BorderCol, BackCol: TColor;
+  TS: TTextStyle;
 begin
+  inherited Paint;
+
+  Canvas.Font.Assign(Self.Font);
+
   if Parent <> nil then
     BackCol := Parent.Color
   else
@@ -350,13 +375,16 @@ begin
 
   DrawRoundedRect(Canvas, R, FRadius, FillCol, BorderCol, 1);
 
+  Canvas.AntialiasingMode := amOn;
   Canvas.Brush.Style := bsClear;
-  Canvas.Font.Assign(Font);
   Canvas.Font.Color := Font.Color;
-  Canvas.TextOut(Max(0, (Width - Canvas.TextWidth(Caption)) div 2),
-                 Max(0, (Height - Canvas.TextHeight(Caption)) div 2 - 1),
-                 Caption
-                 );
+
+  TS := Canvas.TextStyle;
+  TS.Alignment := taCenter;
+  TS.Layout := tlCenter;
+  TS.Clipping := True;
+
+  Canvas.TextRect(R, 0, 0, Caption, TS);
 end;
 
 end.
