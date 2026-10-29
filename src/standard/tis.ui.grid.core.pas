@@ -5940,9 +5940,9 @@ begin
       if vUseArray then
       begin
         vA.Clear;
-        vData^.Reduce(vArray, False, vA);
+        vData^.Reduce(vArray, False, vA, True);
         vB.Clear;
-        aData^.Reduce(vArray, False, vB);
+        aData^.Reduce(vArray, False, vB, True);
         if vA.Equals(vB) then
           _Add(result, vNode);
       end
