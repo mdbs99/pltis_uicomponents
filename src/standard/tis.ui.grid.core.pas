@@ -6048,7 +6048,7 @@ begin
     for v1 := vTarget^.Count - 1 downto 0 do
       if _Safe(vTarget^.Values[v1])^.Equals(vObj^) then
         vTarget^.Delete(v1);
-    if vTarget = @vTarget then
+    if vTarget = @fData then
       LoadData
     else
       LoadData(@vNewData);
