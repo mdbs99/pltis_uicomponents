@@ -5940,9 +5940,9 @@ begin
       if vUseArray then
       begin
         vA.Clear;
-        vData^.Reduce(vArray, False, vA);
+        vData^.Reduce(vArray, False, vA, True);
         vB.Clear;
-        aData^.Reduce(vArray, False, vB);
+        aData^.Reduce(vArray, False, vB, True);
         if vA.Equals(vB) then
           _Add(result, vNode);
       end
@@ -6048,7 +6048,7 @@ begin
     for v1 := vTarget^.Count - 1 downto 0 do
       if _Safe(vTarget^.Values[v1])^.Equals(vObj^) then
         vTarget^.Delete(v1);
-    if vTarget = @vTarget then
+    if vTarget = @fData then
       LoadData
     else
       LoadData(@vNewData);
